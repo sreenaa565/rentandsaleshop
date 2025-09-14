@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <div class="cart-content">
+    <h1>Your Cart</h1>
+    <div id="cart"></div>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function saveCart() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveCart();
+      displayCart();
+    }
+    function increaseQty(index) {
+  cart[index].quantity += 1;
+  saveCart();
+  displayCart();
+}
+
+function decreaseQty(index) {
+  if (cart[index].quantity > 1) {
+    cart[index].quantity -= 1;
+  } else {
+    removeFromCart(index);
+  }
+  saveCart();
+  displayCart();
+}
+
+    function displayCart() {
+      const cartContainer = document.getElementById("cart");
+      cartContainer.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `
+          <div class="empty-cart">
+            <p class="cart-para">Your cart is empty.</p>
+            <a href="index.html#properties" class="empty-btn">Continue Shopping</a>
+          </div>`;
+        return;
+      }
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        cartContainer.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="cart-info">
+              <p><strong>${item.name}</strong></p>
+              <p>₹${item.price} x ${item.quantity} = <strong>₹${itemTotal}</strong></p>
+              <div class="cart-qty">
+                <button onclick="increaseQty(${index})">+</button>
+                <p>Qty</p>
+                <button onclick="decreaseQty(${index})">-</button>
+              </div>
+            </div>
+            <div class="cart-actions">
+              
+              <button onclick="buyNow(${index})">Buy</button>
+              <button onclick="removeFromCart(${index})">Remove</button>
+            </div>
+          </div>
+        `;
+      });
+
+      cartContainer.innerHTML += `<h3 class="total">Total: ₹${total}</h3>`;
+    }
+
+    function buyNow(index) {
+      const item = cart[index];
+
+      const amountInCents = item.price * item.quantity * 100; 
+
+      const options = {
+        key: "rzp_test_1DP5mmOlF5G5ag", 
+        amount: amountInCents,
+        currency: "INR", 
+        name: "Dwell Properties",
+        description: `Payment for ${item.name}`,
+        image: "https://yourdomain.com/logo.png",
+        handler: function (response) {
+          alert(`Payment Successful!\nPayment ID: ${response.razorpay_payment_id}`); 
+          removeFromCart(index);
+        },
+        prefill: {
+          name: "John Doe",
+          email: "john@example.com"
+        },
+        notes: {
+          address: "Customer's Address"
+        },
+        theme: {
+          color: "#0a1e36"
+        },
+        method: {
+         upi: true,
+         card: true,
+         netbanking: true
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+    }
+
+    displayCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent and Sale Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="nav">
+        <div class="shop-name">
+            <i class="fa-solid fa-house"></i>
+            DWELL PROPERTIES
+        </div>
+        <div class="shop-about hide">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#stories">News</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="shop-menu">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <div class="shop-cart">
+          <a href="./cart-page.html">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-count" id="cart-count">0</span>
+          </a>
+        </div>
+
+    </div>
+    <div class="home" id="home">
+        <div>
+            <h1>New Properties</h1>
+            <p>      EXCLUSIVELY BY DWELL</p>
+        </div>
+        <button class="home-btn">EXPLORE</button>
+        
+    </div><br>
+    <div class="looking">
+        <p>WHAT ARE YOU LOOKING FOR?</p>
+        <div class="looking-content">
+            <div class="looking-left">
+                <h1>BUY</h1>
+
+            </div>
+            <div class="looking-right">
+                <h1>RENT</h1>
+            </div>
+        </div>     
+    </div><br><br>
+    <div class="properties" id="properties">
+        <div class="property">
+            <p>NEW PROPERTIES</p>
+            <h3>for sale</h3>
+        </div>
+        <div class="container2">
+            <div class="buy product">
+                <img src="./buy1.avif" alt="buy1">
+                <h3>17081 Perry Street</h3>
+                <p class="location">san Francisco,CA,USA</p>
+                <h5>₹10,00,000</h5>
+                <button onclick="addToCart('Product 1', 100000, './buy1.avif')" class="cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="buy product">
+                <img src="./buy3.avif" alt="buy2">
+                <h3>17081 Perry Street</h3>
+                <p class="location">san Francisco,CA,USA</p>
+                <h5>₹8,00,000</h5>
+                <button onclick="addToCart('Product 2', 800000,'./buy2.avif')" class="cart-btn">Add to Cart</button>
+            </div>
+        </div><br>
+        <div class="container3">
+            <div class="buy product">
+                <img src="./buy3.avif" alt="buy3">
+                <h3>17081 Perry Street</h3>
+                <p class="location">san Francisco,CA,USA</p>
+                <h5>$850,00</h5>
+                <button onclick="addToCart('Product 3', 120000,'./buy3.avif')" class="cart-btn">Add to Cart</button>
+            </div>
+            <div class="buy product">
+                <img src="./buy4.avif" alt="buy4">
+                <h3>17081 Perry Street</h3>
+                <p class="location">san Francisco,CA,USA</p>
+                <h5>₹11,00,000</h5>
+                <button onclick="addToCart('Product 4', 110000,'./buy4.avif')" class="cart-btn">Add to Cart</button>
+            </div>
+
+            </div>
+        <button class="btn">VIEW MORE</button>
+    </div><br><br><hr class="hr1">
+    <div class="properties" id="properties">
+        <div class="property">
+            <p>NEW PROPERTIES</p>
+            <h3>for rent</h3>
+        </div>
+        <div class="container2">
+            <div class="buy product">
+                <img src="./rent1.avif" alt="rent1">
+                <h3>17081 Perry Street</h3>
+                <p class="location">san Francisco,CA,USA</p>
+                <h5>₹9,000</h5>
+                <button onclick="addToCart('Product 5', 9000,'./rent1.avif')" class="cart-btn">Add to Cart</button>
+            </div>
+            <div class="buy product">
+                <img src="./rent2.avif" alt="rent2">
+                <h3>17081 Perry Street</h3>
+                <p class="location">san Francisco,CA,USA</p>
+                <h5>₹8,500</h5>
+                <button onclick="addToCart('Product 6', 8500,'./rent2.avif')" class="cart-btn">Add to Cart</button>
+            </div>
+        </div><br>
+        <div class="container3">
+            <div class="buy product">
+                <img src="./rent3.avif" alt="rent3">
+                <h3>17081 Perry Street</h3>
+                <p class="location">san Francisco,CA,USA</p>
+                <h5>₹7,800</h5>
+                <button onclick="addToCart('Product 7', 7800,'./rent3.avif')" class="cart-btn">Add to Cart</button>
+            </div>
+            <div class="buy product">
+                <img src="./rent4.avif" alt="rent44">
+                <h3>17081 Perry Street</h3>
+                <p class="location">san Francisco,CA,USA</p>
+                <h5>₹8,500</h5>
+                <button onclick="addToCart('Product 8', 8500,'./rent4.avif')" class="cart-btn">Add to Cart</button>
+            </div>
+        </div>
+        <button class="btn">VIEW MORE</button>
+    </div><br><br><hr class="hr1">
+    <div class="client-stories" id="stories">
+        <h1>client-stories</h1>
+        <div class="stories">
+           <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Velit minima, unde mollitia nesciunt eligendi beatae iure eaque, molestias consectetur perspiciatis quas, harum aut placeat. Minima natus vero, accusamus totam sapiente molestias nulla enim veritatis. Unde error cupiditate facere aspernatur. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Illo, dolores.</p>
+           <h4 class="para">john,SF</h4>
+        </div>
+    </div>
+    <div class="image">
+        <img src="./stories.avif" alt="">
+    </div><br><br><br><br><br><br>
+    <div class="team" id="team">
+       YOUR DREAM HOUSE IS ONE STEP IS AWAY! <br>
+       <div class="team-info">
+              <div class="box box1">
+                <i class="fa-solid fa-phone"></i>
+                <h2>Call Us</h2>
+                <p>Free Calls <br>1-800-000-000</p>
+              </div>
+              <div class="box box2">
+                 <i class="fa-solid fa-location-dot"></i>
+                 <h2>Find Us</h2>
+                 <p>500 Terry Francine St. <br> San Francisco, CA 94158</p>
+              </div>
+              <div class="box box3">
+                <i class="fa-solid fa-envelope"></i>
+                <h2>Mail Us</h2>
+                <p>Direct Email <br>info@mysite.com</p>
+
+              </div>
+       </div>
+         
+    </div><br><br><br><br><br><br>
+    <div class="contact" id="contact">
+        <div class="left">
+          <h3 class="find">FIND YOUR <br>NEXT HOME</h3>
+          <p>Lorem ipsum dolor sit amet consectetur elit<br> adipisicing .  Ut obcaecati quod aperiam autem?  <br>Ut inventoreiure repellat  magni sit dolorem. <br> Porro temporibus iure eos id? .</p>
+        </div>
+         <div class="right">
+            <h2>CONTACT US</h2>
+            <form id="myForm">
+                <div class="input-container">
+                    <label for="first-name">First Name *</label>
+                    <input type="text" id="first-name" name="first-name">
+                </div>
+                <div class="input-container">
+                    <label for="last-name">Last Name *</label>
+                    <input type="text" id="last-name" name="last-name">
+                </div>
+                <div class="input-container">
+                    <label for="email">Email *</label>
+                    <input type="text" id="email" name="email">
+                </div>
+                <div class="input-container">
+                     <div class="radio-buttons">
+                        <label><input type="radio" name="interest" value="buy"> Buy</label>
+                        <label><input type="radio" name="interest" value="rent"> Rent</label>
+                        <label><input type="radio" name="interest" value="other"> Other</label>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+            <p id="message"></p>
+        </div>
+    </div>
+    <script src="./script.js"></script> 
+</body>
+</html> 
